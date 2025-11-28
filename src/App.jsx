@@ -11,8 +11,26 @@ import WorkoutLibraryPage from './components/workout/WorkoutLibraryPage';
 import WeeklyPlanPage from './plans/WeeklyPlanPage';
 import FoodDetail from './components/food/FoodDetail';
 import ExerciseDetail from './components/workout/ExerciseDetail';
+import ActivePlanBanner from './components/ActivePlanBanner';
+import NotificationSettings from './components/NotificationSettings';
+import FavoritesPanel from './components/FavoritesPanel';
+import ThemeToggle from './components/ui/ThemeToggle';
+import IconButton from './components/ui/IconButton';
 import { getFitnessResponse } from './utils/aiClient';
+import notificationService from './services/notifications';
+import {
+  getProfile,
+  setProfile,
+  getProgressEntries,
+  setProgressEntries,
+  getSavedPlans,
+  setSavedPlans,
+  getActiveWeeklyPlan,
+  setActiveWeeklyPlan,
+  getChecklistForDate,
+} from './services/storage';
 import './styles/App.css';
+import './styles/dark-theme.css';
 
 function App() {
   const [profile, setProfile] = useState({
@@ -39,33 +57,37 @@ function App() {
   const [selectedWorkoutPlan, setSelectedWorkoutPlan] = useState(null);
   const [activeWeeklyPlan, setActiveWeeklyPlan] = useState(null);
   const [isSidePanelOpen, setIsSidePanelOpen] = useState(true);
+  const [showNotificationSettings, setShowNotificationSettings] = useState(false);
 
   useEffect(() => {
-    const savedProfile = localStorage.getItem('fitnessProfile');
-    if (savedProfile) {
-      setProfile(JSON.parse(savedProfile));
-    }
-    const savedEntries = localStorage.getItem('progressEntries');
-    if (savedEntries) {
-      setProgressEntries(JSON.parse(savedEntries));
-    }
-    const savedPlans = localStorage.getItem('savedPlans');
-    if (savedPlans) {
-      setSavedPlans(JSON.parse(savedPlans));
-    }
+    setProfile(getProfile());
+    setProgressEntries(getProgressEntries());
+    setSavedPlans(getSavedPlans());
+    setActiveWeeklyPlan(getActiveWeeklyPlan());
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('fitnessProfile', JSON.stringify(profile));
+    setProfile(profile);
   }, [profile]);
 
   useEffect(() => {
-    localStorage.setItem('progressEntries', JSON.stringify(progressEntries));
+    setProgressEntries(progressEntries);
   }, [progressEntries]);
 
   useEffect(() => {
-    localStorage.setItem('savedPlans', JSON.stringify(savedPlans));
+    setSavedPlans(savedPlans);
   }, [savedPlans]);
+
+  useEffect(() => {
+    setActiveWeeklyPlan(activeWeeklyPlan);
+  }, [activeWeeklyPlan]);
+
+  // Initialize notifications on app load
+  useEffect(() => {
+    const settings = notificationService.getSettings();
+    notificationService.applySettings(settings);
+  }, []);
+
 
   const handleProfileChange = (newProfile) => {
     setProfile(newProfile);
@@ -133,7 +155,14 @@ function App() {
         return (
           <div className="chatgpt-layout">
             <div className="chat-main-area">
-              <ChatWindow messages={messages} onSendMessage={handleSendMessage} isLoading={isLoading} />
+              <ChatWindow
+                messages={messages}
+                onSendMessage={handleSendMessage}
+                isLoading={isLoading}
+                profile={profile}
+                activeWeeklyPlan={activeWeeklyPlan}
+                onSwitchToProfile={() => setActiveTab('profile')}
+              />
             </div>
             <div className={`chat-side-panel ${isSidePanelOpen ? 'open' : 'closed'}`}>
               <div className="side-panel-header">
@@ -147,6 +176,34 @@ function App() {
               </div>
 
               <div className="side-panel-content">
+                {/* Daily Quick View */}
+                <div className="daily-quick-view">
+                  <h4>📅 Today's Overview</h4>
+                  {activeWeeklyPlan && (
+                    <div className="today-workout">
+                      <strong>Today's Workout:</strong> {(() => {
+                        const today = new Date().getDay(); // 0 = Sunday
+                        const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+                        const dayKey = dayNames[today];
+                        const dayData = activeWeeklyPlan.workout.find(d => d.day.toLowerCase() === dayKey);
+                        return dayData ? dayData.focus : 'Rest day';
+                      })()}
+                    </div>
+                  )}
+                  <div className="today-diet">
+                    <strong>Diet Summary:</strong> {activeWeeklyPlan ? 'Check your weekly plan' : 'No active plan'}
+                  </div>
+                  <div className="checklist-progress">
+                    <strong>Checklist Progress:</strong> {(() => {
+                      const today = new Date().toISOString().split('T')[0];
+                      const checklist = getChecklistForDate(today);
+                      const tasks = [checklist.breakfast, checklist.water >= 8, checklist.workout, checklist.sleep];
+                      const completed = tasks.filter(Boolean).length;
+                      return `${completed}/4 tasks`;
+                    })()}
+                  </div>
+                </div>
+
                 {/* Active Weekly Plan Display */}
                 {activeWeeklyPlan && (
                   <div className="active-plan-summary">
@@ -304,6 +361,15 @@ function App() {
             <WorkoutLibraryPage onSelectExercise={setSelectedExercise} />
           </div>
         );
+      case 'favorites':
+        return (
+          <div className="tab-content">
+            <FavoritesPanel
+              onSelectFood={setSelectedFood}
+              onSelectExercise={setSelectedExercise}
+            />
+          </div>
+        );
       case 'weekly-plan':
         return (
           <div className="tab-content">
@@ -315,13 +381,25 @@ function App() {
     }
   };
 
+
   return (
     <div className="app">
       <header className="app-header">
         <h1>Personal Fitness & Diet Chatbot</h1>
+        <div className="header-actions">
+          <IconButton
+            onClick={() => setShowNotificationSettings(true)}
+            variant="ghost"
+            size="medium"
+            title="Notification Settings"
+          >
+            🔔
+          </IconButton>
+          <ThemeToggle />
+        </div>
       </header>
       <nav className="tab-nav">
-        {['chat', 'weekly-plan', 'plans', 'nutrition', 'workout', 'progress', 'profile', 'checklist'].map(tab => (
+        {['chat', 'weekly-plan', 'plans', 'nutrition', 'workout', 'favorites', 'progress', 'profile', 'checklist'].map(tab => (
           <button
             key={tab}
             className={`tab-button ${activeTab === tab ? 'active' : ''}`}
@@ -329,15 +407,25 @@ function App() {
           >
             {tab === 'workout' ? 'Workout Library' :
              tab === 'weekly-plan' ? 'My Weekly Plan' :
+             tab === 'favorites' ? '⭐ Favorites' :
              tab.charAt(0).toUpperCase() + tab.slice(1)}
           </button>
         ))}
       </nav>
+      <ActivePlanBanner
+        activeWeeklyPlan={activeWeeklyPlan}
+        onSwitchToWeekly={() => setActiveTab('weekly-plan')}
+        profile={profile}
+      />
       <div className="app-content">
         {renderTabContent()}
       </div>
       <footer className="app-footer">
-        This chatbot gives general fitness guidance only. Always consult a doctor for medical advice.
+        <div className="disclaimer-content">
+          <p><strong>⚠️ Medical Disclaimer:</strong> This chatbot provides general fitness and nutrition guidance only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with qualified healthcare providers before starting any new exercise program or diet. Individual results may vary.</p>
+          <p><strong>🏋️ Fitness Safety:</strong> Listen to your body and stop any exercise that causes pain. Consult a physician before beginning any exercise program, especially if you have pre-existing medical conditions.</p>
+          <p><strong>📊 Progress Tracking:</strong> Weight fluctuations are normal. Focus on long-term trends rather than daily changes. If you experience rapid weight changes, consult a healthcare professional.</p>
+        </div>
       </footer>
       {selectedFood && (
         <FoodDetail
@@ -363,6 +451,11 @@ function App() {
           onClose={() => setSelectedExercise(null)}
         />
       )}
+
+      <NotificationSettings
+        isOpen={showNotificationSettings}
+        onClose={() => setShowNotificationSettings(false)}
+      />
     </div>
   );
 }

@@ -1,0 +1,107 @@
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--card-radius);
+  background: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.icon-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.icon-btn-default {
+  color: var(--text);
+  background-color: transparent;
+}
+
+.icon-btn-default:hover:not(:disabled) {
+  background-color: var(--glass);
+}
+
+.icon-btn-primary {
+  color: white;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.icon-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-2);
+  border-color: var(--accent-2);
+  transform: translateY(-1px);
+}
+
+.icon-btn-secondary {
+  color: var(--text);
+  background-color: var(--panel);
+  border-color: var(--muted);
+}
+
+.icon-btn-secondary:hover:not(:disabled) {
+  background-color: var(--muted);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon-btn-ghost {
+  color: var(--muted);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.icon-btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+  background-color: var(--glass);
+}
+
+.icon-btn-small {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.icon-btn-medium {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
+.icon-btn-large {
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+}
+
+.icon-btn:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Dark theme support */
+.theme-dark .icon-btn-default {
+  color: var(--text);
+}
+
+.theme-dark .icon-btn-primary {
+  color: white;
+  background-color: var(--accent);
+}
+
+.theme-dark .icon-btn-secondary {
+  color: var(--text);
+  background-color: var(--panel);
+  border-color: var(--muted);
+}
+
+.theme-dark .icon-btn-ghost {
+  color: var(--muted);
+}
+
+.theme-dark .icon-btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+}

@@ -36,6 +36,10 @@ function ExerciseDetail({ exercise, onAddToPlan, onClose }) {
           </div>
         </div>
 
+        <div className="exercise-image-large">
+          <img src={exercise.imageUrl || '/images/workouts/placeholder-workout.png'} alt={exercise.name} onError={(e) => e.target.src = '/images/workouts/placeholder-workout.png'} />
+        </div>
+
         <div className="exercise-video">
           <iframe
             width="100%"
@@ -90,22 +94,12 @@ function ExerciseDetail({ exercise, onAddToPlan, onClose }) {
             </div>
           </div>
 
-          <div className="add-to-plan-section">
-            <h3>Add to Your Weekly Plan</h3>
-            <div className="day-selector">
-              <label>Choose day:</label>
-              <select value={selectedDay} onChange={(e) => setSelectedDay(e.target.value)}>
-                <option value="monday">Monday</option>
-                <option value="tuesday">Tuesday</option>
-                <option value="wednesday">Wednesday</option>
-                <option value="thursday">Thursday</option>
-                <option value="friday">Friday</option>
-                <option value="saturday">Saturday</option>
-                <option value="sunday">Sunday</option>
-              </select>
-            </div>
-            <button className="add-to-plan-btn" onClick={handleAddToPlan}>
-              Add to My Weekly Plan
+          <div className="exercise-actions">
+            <button className="add-to-day-btn" onClick={handleAddToPlan}>
+              Add to Day
+            </button>
+            <button className="favorite-btn" onClick={() => alert('Favorite feature coming soon!')}>
+              ❤️ Favorite
             </button>
           </div>
         </div>

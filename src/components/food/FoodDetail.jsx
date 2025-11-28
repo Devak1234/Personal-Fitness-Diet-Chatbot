@@ -27,7 +27,7 @@ function FoodDetail({ food, onAddToMeal, onAskAI, onClose }) {
         <button className="close-btn" onClick={onClose}>×</button>
 
         <div className="food-header">
-          <img src={food.image} alt={food.name} className="food-detail-image" />
+          <img src={food.imageUrl || '/images/foods/placeholder-food.png'} alt={food.name} className="food-detail-image" onError={(e) => e.target.src = '/images/foods/placeholder-food.png'} />
           <div className="food-title">
             <h2>{food.name}</h2>
             <p className="food-description">{food.description}</p>

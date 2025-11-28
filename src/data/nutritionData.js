@@ -3,87 +3,110 @@ export const foods = [
   {
     id: "chicken_breast",
     name: "Chicken Breast",
+    slug: "chicken_breast",
+    servingSize: "100g",
     calories: 165,
     protein: 31,
     carbs: 0,
     fat: 3.6,
-    vitamins: ["B3", "B6", "B2"],
-    minerals: ["Selenium", "Iron", "Phosphorus"],
-    category: ["High Protein", "Muscle Gain", "Weight Loss"],
-    dietType: "Non-Veg",
-    per: "100g",
-    description: "Chicken breast is a lean, high-protein meat excellent for muscle building and weight management.",
-    benefits: ["Builds muscle", "Boosts metabolism", "Rich in B vitamins"],
-    bestFor: ["Strength Training", "Weight Gain", "High Protein Diet"],
-    image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400"
+    vitamins: {
+      "B3": "6.5mg",
+      "B6": "0.6mg",
+      "B2": "0.2mg"
+    },
+    minerals: {
+      "Selenium": "23.9mcg",
+      "Iron": "1.3mg",
+      "Phosphorus": "228mg"
+    },
+    imageUrl: "/images/foods/chicken_breast.jpg",
+    tags: ["High Protein", "Muscle Gain", "Weight Loss", "Non-Veg"]
   },
   {
     id: "paneer",
     name: "Paneer",
+    slug: "paneer",
+    servingSize: "100g",
     calories: 264,
     protein: 18,
     carbs: 3.4,
     fat: 20,
-    vitamins: ["B2", "B12", "D"],
-    minerals: ["Calcium", "Phosphorus", "Iron"],
-    category: ["High Protein", "Vegetarian", "Muscle Gain"],
-    dietType: "Veg",
-    per: "100g",
-    description: "Paneer is a fresh cheese made from curdled milk, rich in protein and calcium.",
-    benefits: ["Builds muscle", "Strengthens bones", "Good for vegetarians"],
-    bestFor: ["Muscle Gain", "Vegetarian Diet", "Strength Training"],
-    image: "https://images.unsplash.com/photo-1639024471283-03518883512d?w=400"
+    vitamins: {
+      "B2": "0.1mg",
+      "B12": "0.4mcg",
+      "D": "0.1mcg"
+    },
+    minerals: {
+      "Calcium": "208mg",
+      "Phosphorus": "138mg",
+      "Iron": "0.7mg"
+    },
+    imageUrl: "/images/foods/paneer.jpg",
+    tags: ["High Protein", "Vegetarian", "Muscle Gain", "Veg"]
   },
   {
-    id: "eggs",
-    name: "Eggs",
+    id: "boiled_egg",
+    name: "Boiled Egg",
+    slug: "boiled_egg",
+    servingSize: "100g (2 eggs)",
     calories: 155,
     protein: 13,
     carbs: 1.1,
     fat: 11,
-    vitamins: ["B12", "D", "E", "B2"],
-    minerals: ["Selenium", "Iron", "Phosphorus"],
-    category: ["High Protein", "Budget Foods", "Muscle Gain"],
-    dietType: "Egg",
-    per: "100g (2 eggs)",
-    description: "Eggs are a complete protein source with all essential amino acids.",
-    benefits: ["Complete protein", "Brain health", "Eye health"],
-    bestFor: ["Muscle Gain", "Budget Diet", "High Protein"],
-    image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400"
+    vitamins: {
+      "B12": "1.1mcg",
+      "D": "2.2mcg",
+      "E": "1.0mg",
+      "B2": "0.5mg"
+    },
+    minerals: {
+      "Selenium": "30.7mcg",
+      "Iron": "1.8mg",
+      "Phosphorus": "198mg"
+    },
+    imageUrl: "/images/foods/boiled_egg.jpg",
+    tags: ["High Protein", "Budget Foods", "Muscle Gain", "Egg"]
   },
   {
     id: "almonds",
     name: "Almonds",
+    slug: "almonds",
+    servingSize: "100g",
     calories: 579,
     protein: 21,
     carbs: 22,
     fat: 50,
-    vitamins: ["E", "B2"],
-    minerals: ["Magnesium", "Calcium", "Iron"],
-    category: ["High Protein", "Vegetarian", "Weight Gain"],
-    dietType: "Vegan",
-    per: "100g",
-    description: "Almonds are nutrient-dense nuts rich in healthy fats and protein.",
-    benefits: ["Heart health", "Weight management", "Bone health"],
-    bestFor: ["Weight Gain", "Healthy Snacking", "Vegetarian Diet"],
-    image: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400"
+    vitamins: {
+      "E": "25.6mg",
+      "B2": "1.1mg"
+    },
+    minerals: {
+      "Magnesium": "270mg",
+      "Calcium": "269mg",
+      "Iron": "3.7mg"
+    },
+    imageUrl: "/images/foods/almonds.jpg",
+    tags: ["High Protein", "Vegetarian", "Weight Gain", "Vegan"]
   },
   {
     id: "whey_protein",
     name: "Whey Protein",
+    slug: "whey_protein",
+    servingSize: "100g",
     calories: 400,
     protein: 80,
     carbs: 8,
     fat: 3,
-    vitamins: ["B12", "B6"],
-    minerals: ["Calcium", "Potassium"],
-    category: ["High Protein", "Muscle Gain", "Strength Training"],
-    dietType: "Vegan",
-    per: "100g",
-    description: "Whey protein is a fast-digesting protein supplement ideal for muscle recovery.",
-    benefits: ["Muscle recovery", "Weight management", "Convenient protein source"],
-    bestFor: ["Strength Training", "Muscle Gain", "Post-workout"],
-    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400"
+    vitamins: {
+      "B12": "2.4mcg",
+      "B6": "0.8mg"
+    },
+    minerals: {
+      "Calcium": "400mg",
+      "Potassium": "600mg"
+    },
+    imageUrl: "/images/foods/whey_protein.jpg",
+    tags: ["High Protein", "Muscle Gain", "Strength Training", "Vegan"]
   },
   {
     id: "milk",
@@ -168,7 +191,7 @@ export const foods = [
     description: "Brown rice is whole grain rice with bran layer intact.",
     benefits: ["Digestive health", "Heart health", "Energy source"],
     bestFor: ["Weight Loss", "Whole Grain Diet", "Budget Meals"],
-    image: "https://images.unsplash.com/photo-1536304993881-ff6e9aefacd9?w=400"
+    imageUrl: "/images/foods/brown_rice.jpg"
   },
   {
     id: "fish",

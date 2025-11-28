@@ -91,4 +91,7 @@
 .badge:nth-child(2) {
   background: #cce5ff;
   color: #004085;
+.food-actions {
+  margin-top: 0.75rem;
+}
 }

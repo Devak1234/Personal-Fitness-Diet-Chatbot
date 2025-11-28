@@ -1,28 +1,31 @@
 .weekly-plan-page {
-  padding: 1rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  /* padding handled by .app */
 }
 
-.weekly-plan-page h1 {
-  color: #333;
-  margin-bottom: 2rem;
-  text-align: center;
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 16px;
 }
 
-/* Plan Setup Card */
-.plan-setup-card {
-  background-color: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  margin-bottom: 2rem;
+.header-content h1 {
+  margin: 0 0 8px 0;
+  color: var(--text);
 }
 
-.plan-setup-card h2 {
-  color: #333;
-  margin-bottom: 1.5rem;
-  text-align: center;
+.page-subtitle {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.page-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .setup-form {
@@ -31,9 +34,9 @@
   gap: 1.5rem;
 }
 
-.form-row {
+.form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1rem;
 }
 
@@ -42,310 +45,320 @@
   flex-direction: column;
 }
 
-.form-group label {
+.form-label {
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #555;
+  color: var(--text);
+  font-size: var(--font-size-sm);
 }
 
-.form-group select,
-.form-group input {
-  padding: 0.75rem;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.3s ease;
-}
-
-.form-group select:focus,
-.form-group input:focus {
-  outline: none;
-  border-color: #4CAF50;
-}
-
-.generate-btn {
-  background: linear-gradient(135deg, #4CAF50, #45a049);
-  color: white;
-  border: none;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
+.form-select {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--card-radius);
+  font-size: var(--font-size-sm);
+  background-color: var(--bg);
+  color: var(--text);
+  transition: all 0.2s ease;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  align-self: center;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glass);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
   margin-top: 1rem;
 }
 
-.generate-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+.workout-days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
 }
 
-/* Workout Plan Card */
-.workout-plan-card {
-  background-color: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  margin-bottom: 2rem;
-}
-
-.workout-plan-card h2 {
-  color: #333;
-  margin-bottom: 1.5rem;
-  text-align: center;
-}
-
-.workout-table {
+.day-actions {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.workout-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  border-left: 4px solid #2196F3;
-}
-
-.day-info strong {
-  display: block;
-  font-size: 1.1rem;
-  color: #333;
-}
-
-.day-info span {
-  color: #666;
-  font-size: 0.9rem;
-}
-
-.view-btn {
-  background-color: #2196F3;
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.view-btn:hover {
-  background-color: #0b7dda;
-}
-
-.exercise-details {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-}
-
-.exercise-details h3 {
-  color: #333;
-  margin-bottom: 1rem;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .exercise-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .exercise-item {
-  background-color: white;
-  padding: 1rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background-color: var(--bg);
+  padding: 16px;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--muted);
+  transition: all 0.2s ease;
 }
 
-.exercise-item h4 {
-  color: #333;
-  margin-bottom: 0.5rem;
+.exercise-item:hover {
+  background-color: var(--glass);
+  border-color: var(--accent);
 }
 
-.exercise-item p {
-  margin: 0.25rem 0;
-  color: #666;
-  font-size: 0.9rem;
+.exercise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 12px;
 }
 
-/* Diet Plan Card */
-.diet-plan-card {
-  background-color: white;
-  padding: 2rem;
+.exercise-header h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  flex: 1;
+}
+
+.exercise-muscle {
+  background-color: var(--accent);
+  color: white;
+  padding: 4px 8px;
   border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  margin-bottom: 2rem;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  flex-shrink: 0;
 }
 
-.diet-plan-card h2 {
-  color: #333;
-  margin-bottom: 1.5rem;
-  text-align: center;
+.exercise-details {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.exercise-sets,
+.exercise-equipment {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .diet-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-  border-bottom: 2px solid #e0e0e0;
-  padding-bottom: 1rem;
+  gap: 8px;
+  margin-bottom: 24px;
+  justify-content: center;
 }
 
-.tab-btn {
-  background-color: #f8f9fa;
-  border: 2px solid #e0e0e0;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
+.diet-tab-btn {
+  background-color: var(--panel);
+  border: 1px solid var(--muted);
+  padding: 8px 16px;
+  border-radius: var(--card-radius);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   font-weight: 500;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  min-width: 60px;
 }
 
-.tab-btn:hover,
-.tab-btn.active {
-  background-color: #4CAF50;
+.diet-tab-btn:hover {
+  background-color: var(--glass);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.diet-tab-btn.active {
+  background-color: var(--accent);
   color: white;
-  border-color: #4CAF50;
+  border-color: var(--accent);
 }
 
 .diet-details {
-  padding: 1.5rem;
-  background-color: #f8f9fa;
-  border-radius: 8px;
+  /* No background, uses card content area */
 }
 
-.diet-details h3 {
-  color: #333;
-  margin-bottom: 1.5rem;
-  text-align: center;
+.diet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--muted);
 }
 
-.meal-section {
-  margin-bottom: 1.5rem;
+.diet-header h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
 }
 
-.meal-section h4 {
-  color: #555;
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-.meal-section ul {
+.meal-card {
+  background-color: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: var(--card-radius);
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+.meal-card:hover {
+  background-color: var(--glass);
+  border-color: var(--accent);
+}
+
+.meal-card h4 {
+  margin: 0 0 12px 0;
+  color: var(--text);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.meal-card ul {
   list-style: none;
   padding: 0;
-}
-
-.meal-section li {
-  padding: 0.5rem;
-  background-color: white;
-  margin-bottom: 0.25rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.nutrition-summary {
-  background-color: white;
-  padding: 1rem;
-  border-radius: 8px;
-  margin: 1.5rem 0;
-  text-align: center;
-}
-
-.nutrition-summary p {
-  margin: 0.5rem 0;
-  font-weight: 600;
-  color: #333;
-}
-
-.regenerate-btn {
-  background-color: #FF9800;
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.3s ease;
-  display: block;
-  margin: 1rem auto;
-}
-
-.regenerate-btn:hover {
-  background-color: #e68900;
-}
-
-/* Active Plan Card */
-.active-plan-card {
-  background-color: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  text-align: center;
-}
-
-.set-active-btn {
-  background: linear-gradient(135deg, #2196F3, #1976D2);
-  color: white;
-  border: none;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  margin-bottom: 1rem;
-}
-
-.set-active-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
-}
-
-.active-plan-card p {
-  color: #666;
   margin: 0;
+}
+
+.meal-card li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--glass);
+  gap: 12px;
+}
+
+.meal-card li:last-child {
+  border-bottom: none;
+}
+
+.food-name {
+  color: var(--text);
+  font-weight: 500;
+  flex: 1;
+}
+
+.food-nutrition {
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+  flex-shrink: 0;
+}
+
+.nutrition-summary-card {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  padding: 20px;
+  border-radius: var(--card-radius);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.nutrition-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+}
+
+.stat-value {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.activate-plan-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.plan-benefits h4 {
+  margin: 0 0 12px 0;
+  color: var(--text);
+  font-size: var(--font-size-md);
+}
+
+.plan-benefits ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.plan-benefits li {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .weekly-plan-page {
-    padding: 0.5rem;
+  .page-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
   }
 
-  .plan-setup-card,
-  .workout-plan-card,
-  .diet-plan-card,
-  .active-plan-card {
-    padding: 1rem;
-  }
-
-  .form-row {
+  .form-grid {
     grid-template-columns: 1fr;
   }
 
-  .workout-row {
+  .workout-days-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nutrition-summary-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .plan-benefits ul {
+    grid-template-columns: 1fr;
+  }
+
+  .day-actions {
+    flex-direction: column;
+  }
+
+  .exercise-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 8px;
   }
 
-  .exercise-list {
-    grid-template-columns: 1fr;
-  }
-
-  .diet-tabs {
-    justify-content: center;
-  }
-
-  .tab-btn {
-    flex: 1;
-    min-width: 80px;
+  .exercise-details {
+    flex-direction: column;
+    gap: 8px;
   }
 }

@@ -1,62 +1,366 @@
 .progress-tracker {
-  background-color: white;
-  padding: 1rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   width: 100%;
-}
-
-.progress-tracker h3 {
-  margin-top: 0;
-  color: #333;
-}
-
-.bmi-info {
-  margin-bottom: 1rem;
-  padding: 0.5rem;
-  background-color: #e8f5e8;
-  border-radius: 4px;
-  text-align: center;
-}
-
-.add-entry {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.add-entry input {
+.progress-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.progress-header h2 {
+  margin: 0 0 8px 0;
+  color: var(--text);
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+}
+
+.progress-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-md);
+}
+
+/* Stats Grid */
+.progress-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  padding: 0;
+}
+
+.stat-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.stat-icon {
+  font-size: 32px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--glass);
+  border-radius: var(--card-radius);
+  flex-shrink: 0;
+}
+
+.stat-info {
   flex: 1;
-  padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  min-width: 0;
 }
 
-.add-entry button {
-  padding: 0.5rem 1rem;
-  background-color: #2196F3;
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+/* BMI Card */
+.bmi-card {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
   color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
 }
 
-.add-entry button:hover {
-  background-color: #0b7dda;
+.bmi-card .card-title {
+  color: white;
+}
+
+.bmi-content {
+  padding: 20px;
+}
+
+.bmi-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bmi-label {
+  font-size: var(--font-size-md);
+  font-weight: 500;
+}
+
+.bmi-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+/* Trend Card */
+.trend-card {
+  border-left: 4px solid var(--success);
+}
+
+.trend-content {
+  padding: 20px;
+}
+
+.trend-text {
+  margin: 0 0 12px 0;
+  font-size: var(--font-size-lg);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.trend-details {
+  display: flex;
+  gap: 8px;
+}
+
+/* Warnings Card */
+.warnings-card {
+  border-left: 4px solid var(--danger);
+}
+
+.warnings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.warning-item {
+  padding: 12px;
+  border-radius: var(--card-radius);
+  border-left: 3px solid;
+}
+
+.warning-item.danger {
+  background-color: rgba(248, 113, 113, 0.1);
+  border-left-color: var(--danger);
+}
+
+.warning-item.warning {
+  background-color: rgba(251, 191, 36, 0.1);
+  border-left-color: var(--warning);
+}
+
+.warning-item p {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+/* Add Entry Card */
+.add-entry-card {
+  border: 2px dashed var(--muted);
+}
+
+.add-entry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.form-input {
+  padding: 10px 12px;
+  border: 1px solid var(--muted);
+  border-radius: var(--card-radius);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Chart Card */
+.chart-card {
+  padding: 0;
 }
 
 .chart-container {
-  margin-bottom: 1rem;
-  height: 200px;
+  height: 300px;
+  padding: 20px;
+  position: relative;
+}
+
+.chart-actions {
+  padding: 16px 20px;
+  border-top: 1px solid var(--muted);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Entries Card */
+.entries-card {
+  padding: 0;
 }
 
 .entries-list {
-  max-height: 200px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
   overflow-y: auto;
 }
 
-.entry {
-  padding: 0.5rem;
-  border-bottom: 1px solid #eee;
-  font-size: 0.9rem;
+.entry-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  background-color: var(--glass);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--muted);
+}
+
+.entry-date {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  font-weight: 500;
+  min-width: 80px;
+}
+
+.entry-weight {
+  flex: 1;
+  text-align: center;
+}
+
+.entry-weight strong {
+  font-size: var(--font-size-lg);
+  color: var(--text);
+}
+
+.entry-notes {
+  flex: 2;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.entries-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--muted);
+  text-align: center;
+}
+
+.entries-count {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+/* Dark theme support */
+.theme-dark .bmi-card {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+}
+
+.theme-dark .trend-card {
+  border-left-color: var(--success);
+}
+
+.theme-dark .warnings-card {
+  border-left-color: var(--danger);
+}
+
+.theme-dark .add-entry-card {
+  border-color: var(--muted);
+}
+
+.theme-dark .form-input {
+  background-color: var(--bg);
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+.theme-dark .entry-item {
+  background-color: var(--glass);
+  border-color: var(--muted);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .progress-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-content {
+    padding: 16px;
+  }
+
+  .stat-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .add-entry-form {
+    padding: 16px;
+  }
+
+  .chart-container {
+    height: 250px;
+    padding: 16px;
+  }
+
+  .entries-list {
+    padding: 16px;
+  }
+
+  .entry-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .entry-date,
+  .entry-weight,
+  .entry-notes {
+    text-align: left;
+    min-width: auto;
+  }
+
+  .bmi-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }

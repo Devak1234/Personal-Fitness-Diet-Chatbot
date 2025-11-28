@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { exercises } from '../data/comprehensiveWorkoutsData';
 import { foods } from '../data/nutritionData';
+import Card from '../components/ui/Card';
+import Button from '../components/ui/Button';
+import ExerciseSwapModal from '../components/workout/ExerciseSwapModal';
+import { getFitnessResponse } from '../utils/aiClient';
 import '../styles/WeeklyPlanPage.css';
 
 function WeeklyPlanPage({ profile, onSetActivePlan }) {
@@ -14,7 +18,11 @@ function WeeklyPlanPage({ profile, onSetActivePlan }) {
 
   const [weeklyWorkoutPlan, setWeeklyWorkoutPlan] = useState(null);
   const [weeklyDietPlan, setWeeklyDietPlan] = useState(null);
-  const [selectedDay, setSelectedDay] = useState(null);
+  const [selectedWorkoutDay, setSelectedWorkoutDay] = useState(null);
+  const [selectedDietDay, setSelectedDietDay] = useState(0);
+  const [reviewResponse, setReviewResponse] = useState(null);
+  const [isReviewLoading, setIsReviewLoading] = useState(false);
+  const [swapModalData, setSwapModalData] = useState(null);
 
   const handleSettingChange = (field, value) => {
     setPlanSettings(prev => ({ ...prev, [field]: value }));
@@ -134,7 +142,7 @@ function WeeklyPlanPage({ profile, onSetActivePlan }) {
         diet: weeklyDietPlan,
         settings: planSettings
       });
-      alert('Plan set as active! You can now track progress and use checklists.');
+      // Plan set as active - toast notification could be added here
     }
   };
 
@@ -143,20 +151,131 @@ function WeeklyPlanPage({ profile, onSetActivePlan }) {
            exercise.recommendedSetsReps.weightLoss;
   };
 
+  const regenerateWorkoutDay = (dayIndex) => {
+    // Regenerate exercises for that day
+    const dayPlan = weeklyWorkoutPlan[dayIndex];
+    const newExercises = exercises.filter(ex =>
+      dayPlan.muscles.includes(ex.primaryMuscle) &&
+      ex.difficulty.toLowerCase() === planSettings.experienceLevel.toLowerCase()
+    ).slice(0, 5);
+    setWeeklyWorkoutPlan(prev => prev.map((d, i) => i === dayIndex ? { ...d, exercises: newExercises } : d));
+  };
+
+  const regenerateDietDay = (dayIndex) => {
+    // Regenerate diet for that day
+    // Similar logic as generateWeeklyDietPlan but for one day
+    const day = weeklyDietPlan[dayIndex].day;
+    let availableFoods = foods.filter(food => {
+      if (planSettings.dietType === 'Veg' && food.dietType === 'Non-Veg') return false;
+      if (planSettings.dietType === 'Vegan' && (food.dietType === 'Non-Veg' || food.dietType === 'Egg')) return false;
+      if (planSettings.dietType === 'Egg' && food.dietType === 'Non-Veg') return false;
+      return true;
+    });
+
+    const breakfastFoods = availableFoods.filter(f => f.category.includes('High Protein')).slice(0, 2);
+    const lunchFoods = availableFoods.filter(f => f.category.includes('Vegetarian')).slice(0, 3);
+    const dinnerFoods = availableFoods.filter(f => f.category.includes('Vegetarian')).slice(3, 6);
+    const snackFoods = availableFoods.filter(f => f.category.includes('Budget Foods')).slice(0, 2);
+
+    const allMealFoods = [...breakfastFoods, ...lunchFoods, ...dinnerFoods, ...snackFoods];
+    const totalCalories = allMealFoods.reduce((sum, food) => sum + food.calories, 0);
+    const totalProtein = allMealFoods.reduce((sum, food) => sum + food.protein, 0);
+
+    const newDayPlan = {
+      day,
+      meals: {
+        breakfast: breakfastFoods,
+        midSnack: [snackFoods[0]].filter(Boolean),
+        lunch: lunchFoods.slice(0, 3),
+        eveningSnack: [snackFoods[1]].filter(Boolean),
+        dinner: dinnerFoods.slice(0, 3)
+      },
+      approxCalories: Math.round(totalCalories * 0.8),
+      approxProtein: Math.round(totalProtein * 0.8)
+    };
+
+    setWeeklyDietPlan(prev => prev.map((d, i) => i === dayIndex ? newDayPlan : d));
+  };
+
+  const handleSwapExercise = (dayIndex, currentExercise, newExercise) => {
+    setWeeklyWorkoutPlan(prev => prev.map((day, i) =>
+      i === dayIndex
+        ? {
+            ...day,
+            exercises: day.exercises.map(ex =>
+              ex.id === currentExercise.id ? newExercise : ex
+            )
+          }
+        : day
+    ));
+  };
+
+  const openSwapModal = (dayIndex, exerciseIndex) => {
+    const dayPlan = weeklyWorkoutPlan[dayIndex];
+    const exercise = dayPlan.exercises[exerciseIndex];
+    setSwapModalData({
+      dayIndex,
+      exerciseIndex,
+      currentExercise: exercise,
+      dayName: dayPlan.day.toLowerCase()
+    });
+  };
+
+  const handleReviewPlan = async () => {
+    if (!weeklyWorkoutPlan || !weeklyDietPlan) return;
+
+    setIsReviewLoading(true);
+    try {
+      const reviewMessage = `Please review this weekly fitness and diet plan for a ${profile.age} year old ${profile.gender} with goal ${planSettings.goal}, experience ${planSettings.experienceLevel}, ${planSettings.daysPerWeek} workout days, diet type ${planSettings.dietType}.
+
+Workout Plan: ${JSON.stringify(weeklyWorkoutPlan)}
+
+Diet Plan: ${JSON.stringify(weeklyDietPlan)}
+
+Provide suggestions for improvements, balance, and any concerns.`;
+
+      const response = await getFitnessResponse([{
+        id: Date.now(),
+        sender: 'user',
+        text: reviewMessage,
+        timestamp: new Date().toISOString()
+      }], profile, {}, {});
+
+      setReviewResponse(response);
+    } catch (error) {
+      setReviewResponse('Sorry, unable to get review at this time.');
+    } finally {
+      setIsReviewLoading(false);
+    }
+  };
+
   return (
     <div className="weekly-plan-page">
-      <h1>My Weekly Plan</h1>
+      <div className="page-header">
+        <div className="header-content">
+          <h1>My Weekly Plan</h1>
+          <p className="page-subtitle">Create and customize your personalized weekly fitness and nutrition plan</p>
+        </div>
+        {weeklyWorkoutPlan && weeklyDietPlan && (
+          <div className="page-actions">
+            <Button onClick={handleReviewPlan} variant="outline" disabled={isReviewLoading}>
+              {isReviewLoading ? 'Getting Review...' : 'Ask AI to Review This Plan'}
+            </Button>
+            <Button onClick={() => alert('Export coming soon!')} variant="outline">Export Plan</Button>
+          </div>
+        )}
+      </div>
 
       {/* Plan Setup Card */}
-      <div className="plan-setup-card">
-        <h2>Plan Setup</h2>
+      <Card title="Plan Configuration" subtitle="Customize your fitness goals and preferences">
         <div className="setup-form">
-          <div className="form-row">
+          <div className="form-grid">
             <div className="form-group">
-              <label>Goal:</label>
+              <label className="form-label">🎯 Goal</label>
               <select
                 value={planSettings.goal}
                 onChange={(e) => handleSettingChange('goal', e.target.value)}
+                className="form-select"
               >
                 <option value="Weight Gain">Weight Gain</option>
                 <option value="Weight Loss">Weight Loss</option>
@@ -165,24 +284,24 @@ function WeeklyPlanPage({ profile, onSetActivePlan }) {
             </div>
 
             <div className="form-group">
-              <label>Experience Level:</label>
+              <label className="form-label">💪 Experience Level</label>
               <select
                 value={planSettings.experienceLevel}
                 onChange={(e) => handleSettingChange('experienceLevel', e.target.value)}
+                className="form-select"
               >
                 <option value="Beginner">Beginner</option>
                 <option value="Intermediate">Intermediate</option>
                 <option value="Advanced">Advanced</option>
               </select>
             </div>
-          </div>
 
-          <div className="form-row">
             <div className="form-group">
-              <label>Workout Days per Week:</label>
+              <label className="form-label">📅 Workout Days per Week</label>
               <select
                 value={planSettings.daysPerWeek}
                 onChange={(e) => handleSettingChange('daysPerWeek', e.target.value)}
+                className="form-select"
               >
                 <option value="3 days">3 days</option>
                 <option value="4 days">4 days</option>
@@ -192,154 +311,221 @@ function WeeklyPlanPage({ profile, onSetActivePlan }) {
             </div>
 
             <div className="form-group">
-              <label>Diet Type:</label>
+              <label className="form-label">🥗 Diet Type</label>
               <select
                 value={planSettings.dietType}
                 onChange={(e) => handleSettingChange('dietType', e.target.value)}
+                className="form-select"
               >
-                <option value="Veg">Veg</option>
-                <option value="Non-Veg">Non-Veg</option>
-                <option value="Egg">Egg</option>
+                <option value="Veg">Vegetarian</option>
+                <option value="Non-Veg">Non-Vegetarian</option>
+                <option value="Egg">Egg-based</option>
                 <option value="Vegan">Vegan</option>
               </select>
             </div>
           </div>
 
-          <button className="generate-btn" onClick={generatePlan}>
-            Generate Weekly Plan
-          </button>
+          <div className="form-actions">
+            <Button onClick={generatePlan} variant="primary" size="large">
+              🚀 Generate Weekly Plan
+            </Button>
+          </div>
         </div>
-      </div>
+      </Card>
 
       {/* Weekly Workout Plan */}
       {weeklyWorkoutPlan && (
-        <div className="workout-plan-card">
-          <h2>Weekly Workout Plan</h2>
-          <div className="workout-table">
+        <Card title="🏋️ Weekly Workout Plan" subtitle={`${planSettings.daysPerWeek} workout days • ${planSettings.experienceLevel} level`}>
+          <div className="workout-days-grid">
             {weeklyWorkoutPlan.map((dayPlan, index) => (
-              <div key={index} className="workout-row">
-                <div className="day-info">
-                  <strong>{dayPlan.day}</strong>
-                  <span>{dayPlan.focus}</span>
-                </div>
-                <button
-                  className="view-btn"
-                  onClick={() => setSelectedDay(selectedDay === index ? null : index)}
-                >
-                  {selectedDay === index ? 'Hide' : 'View'} Exercises
-                </button>
-              </div>
+              <Card
+                key={index}
+                title={`${dayPlan.day}`}
+                subtitle={dayPlan.focus}
+                compact={selectedWorkoutDay !== index}
+                actions={
+                  <div className="day-actions">
+                    <Button
+                      size="small"
+                      variant="outline"
+                      onClick={() => setSelectedWorkoutDay(selectedWorkoutDay === index ? null : index)}
+                    >
+                      {selectedWorkoutDay === index ? 'Hide' : 'View'} Exercises
+                    </Button>
+                    <Button size="small" variant="outline" onClick={() => regenerateWorkoutDay(index)}>
+                      🔄 Regenerate
+                    </Button>
+                    <Button size="small" variant="outline" onClick={() => openSwapModal(index, 0)}>
+                      ✏️ Edit/Swap
+                    </Button>
+                  </div>
+                }
+              >
+                {selectedWorkoutDay === index && (
+                  <div className="exercise-list">
+                    {dayPlan.exercises.map((exercise, idx) => (
+                      <div key={idx} className="exercise-item">
+                        <div className="exercise-header">
+                          <h4>{exercise.name}</h4>
+                          <span className="exercise-muscle">{exercise.primaryMuscle}</span>
+                        </div>
+                        <div className="exercise-details">
+                          <span className="exercise-sets">🎯 {getRecommendedSetsReps(exercise, planSettings.goal)}</span>
+                          <span className="exercise-equipment">🏋️ {exercise.equipment}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </Card>
             ))}
           </div>
-
-          {selectedDay !== null && weeklyWorkoutPlan[selectedDay] && (
-            <div className="exercise-details">
-              <h3>{weeklyWorkoutPlan[selectedDay].day} - {weeklyWorkoutPlan[selectedDay].focus}</h3>
-              <div className="exercise-list">
-                {weeklyWorkoutPlan[selectedDay].exercises.map((exercise, idx) => (
-                  <div key={idx} className="exercise-item">
-                    <h4>{exercise.name}</h4>
-                    <p><strong>Sets & Reps:</strong> {getRecommendedSetsReps(exercise, planSettings.goal)}</p>
-                    <p><strong>Equipment:</strong> {exercise.equipment}</p>
-                    <p><strong>Muscle:</strong> {exercise.primaryMuscle}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+        </Card>
       )}
 
       {/* Weekly Diet Plan */}
       {weeklyDietPlan && (
-        <div className="diet-plan-card">
-          <h2>Weekly Diet Plan</h2>
+        <Card title="🥗 Weekly Diet Plan" subtitle={`${planSettings.dietType} diet • Balanced nutrition for your goals`}>
           <div className="diet-tabs">
             {weeklyDietPlan.map((dayPlan, index) => (
               <button
                 key={index}
-                className={`tab-btn ${selectedDay === index ? 'active' : ''}`}
-                onClick={() => setSelectedDay(index)}
+                className={`diet-tab-btn ${selectedDietDay === index ? 'active' : ''}`}
+                onClick={() => setSelectedDietDay(index)}
               >
-                {dayPlan.day}
+                {dayPlan.day.slice(0, 3)}
               </button>
             ))}
           </div>
 
-          {selectedDay !== null && weeklyDietPlan[selectedDay] && (
+          {weeklyDietPlan[selectedDietDay] && (
             <div className="diet-details">
-              <h3>{weeklyDietPlan[selectedDay].day}</h3>
-
-              <div className="meal-section">
-                <h4>Breakfast:</h4>
-                <ul>
-                  {weeklyDietPlan[selectedDay].meals.breakfast.map((food, idx) => (
-                    <li key={idx}>{food.name} (~{food.calories} cal, {food.protein}g protein)</li>
-                  ))}
-                </ul>
+              <div className="diet-header">
+                <h3>{weeklyDietPlan[selectedDietDay].day}</h3>
+                <Button size="small" variant="outline" onClick={() => regenerateDietDay(selectedDietDay)}>
+                  🔄 Regenerate Day
+                </Button>
               </div>
 
-              {weeklyDietPlan[selectedDay].meals.midSnack.length > 0 && (
-                <div className="meal-section">
-                  <h4>Mid-morning Snack:</h4>
+              <div className="meals-grid">
+                <div className="meal-card">
+                  <h4>🌅 Breakfast</h4>
                   <ul>
-                    {weeklyDietPlan[selectedDay].meals.midSnack.map((food, idx) => (
-                      <li key={idx}>{food.name} (~{food.calories} cal)</li>
+                    {weeklyDietPlan[selectedDietDay].meals.breakfast.map((food, idx) => (
+                      <li key={idx}>
+                        <span className="food-name">{food.name}</span>
+                        <span className="food-nutrition">~{food.calories} cal, {food.protein}g protein</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
-              )}
 
-              <div className="meal-section">
-                <h4>Lunch:</h4>
-                <ul>
-                  {weeklyDietPlan[selectedDay].meals.lunch.map((food, idx) => (
-                    <li key={idx}>{food.name} (~{food.calories} cal, {food.protein}g protein)</li>
-                  ))}
-                </ul>
-              </div>
+                {weeklyDietPlan[selectedDietDay].meals.midSnack.length > 0 && (
+                  <div className="meal-card">
+                    <h4>☕ Mid-morning Snack</h4>
+                    <ul>
+                      {weeklyDietPlan[selectedDietDay].meals.midSnack.map((food, idx) => (
+                        <li key={idx}>
+                          <span className="food-name">{food.name}</span>
+                          <span className="food-nutrition">~{food.calories} cal</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-              {weeklyDietPlan[selectedDay].meals.eveningSnack.length > 0 && (
-                <div className="meal-section">
-                  <h4>Evening Snack:</h4>
+                <div className="meal-card">
+                  <h4>🌞 Lunch</h4>
                   <ul>
-                    {weeklyDietPlan[selectedDay].meals.eveningSnack.map((food, idx) => (
-                      <li key={idx}>{food.name} (~{food.calories} cal)</li>
+                    {weeklyDietPlan[selectedDietDay].meals.lunch.map((food, idx) => (
+                      <li key={idx}>
+                        <span className="food-name">{food.name}</span>
+                        <span className="food-nutrition">~{food.calories} cal, {food.protein}g protein</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
-              )}
 
-              <div className="meal-section">
-                <h4>Dinner:</h4>
-                <ul>
-                  {weeklyDietPlan[selectedDay].meals.dinner.map((food, idx) => (
-                    <li key={idx}>{food.name} (~{food.calories} cal, {food.protein}g protein)</li>
-                  ))}
-                </ul>
+                {weeklyDietPlan[selectedDietDay].meals.eveningSnack.length > 0 && (
+                  <div className="meal-card">
+                    <h4>🌆 Evening Snack</h4>
+                    <ul>
+                      {weeklyDietPlan[selectedDietDay].meals.eveningSnack.map((food, idx) => (
+                        <li key={idx}>
+                          <span className="food-name">{food.name}</span>
+                          <span className="food-nutrition">~{food.calories} cal</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="meal-card">
+                  <h4>🌙 Dinner</h4>
+                  <ul>
+                    {weeklyDietPlan[selectedDietDay].meals.dinner.map((food, idx) => (
+                      <li key={idx}>
+                        <span className="food-name">{food.name}</span>
+                        <span className="food-nutrition">~{food.calories} cal, {food.protein}g protein</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div className="nutrition-summary">
-                <p><strong>Approx. Daily Calories:</strong> {weeklyDietPlan[selectedDay].approxCalories}</p>
-                <p><strong>Approx. Daily Protein:</strong> {weeklyDietPlan[selectedDay].approxProtein}g</p>
+              <div className="nutrition-summary-card">
+                <div className="nutrition-stat">
+                  <span className="stat-label">🔥 Daily Calories</span>
+                  <span className="stat-value">{weeklyDietPlan[selectedDietDay].approxCalories}</span>
+                </div>
+                <div className="nutrition-stat">
+                  <span className="stat-label">💪 Daily Protein</span>
+                  <span className="stat-value">{weeklyDietPlan[selectedDietDay].approxProtein}g</span>
+                </div>
               </div>
-
-              <button className="regenerate-btn">
-                Regenerate Diet For This Day
-              </button>
             </div>
           )}
-        </div>
+        </Card>
       )}
 
       {/* Set as Active Plan */}
       {weeklyWorkoutPlan && weeklyDietPlan && (
-        <div className="active-plan-card">
-          <button className="set-active-btn" onClick={setAsActivePlan}>
-            Set This As My Active Plan
-          </button>
-          <p>This will make the plan available in Progress tracking and Checklists.</p>
-        </div>
+        <Card title="🎯 Activate Your Plan" subtitle="Make this your active weekly plan for tracking and reminders">
+          <div className="activate-plan-content">
+            <div className="plan-benefits">
+              <h4>✨ What happens when you activate this plan:</h4>
+              <ul>
+                <li>📅 Daily workout reminders in the sidebar</li>
+                <li>📊 Progress tracking integration</li>
+                <li>✅ Daily checklist updates</li>
+                <li>🤖 AI chat context awareness</li>
+              </ul>
+            </div>
+            <Button onClick={setAsActivePlan} variant="primary" size="large">
+              🚀 Set This As My Active Plan
+            </Button>
+          </div>
+        </Card>
+      )}
+
+      {/* AI Coach Review */}
+      {reviewResponse && (
+        <Card title="AI Coach Feedback">
+          <div style={{ whiteSpace: 'pre-wrap' }}>{reviewResponse}</div>
+        </Card>
+      )}
+
+      {/* Exercise Swap Modal */}
+      {swapModalData && (
+        <ExerciseSwapModal
+          isOpen={!!swapModalData}
+          onClose={() => setSwapModalData(null)}
+          currentExercise={swapModalData.currentExercise}
+          day={swapModalData.dayName}
+          onSwapExercise={(day, currentEx, newEx) =>
+            handleSwapExercise(swapModalData.dayIndex, currentEx, newEx)
+          }
+        />
       )}
     </div>
   );

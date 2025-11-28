@@ -1,19 +1,17 @@
 import '../../styles/FoodCard.css';
+import Button from '../ui/Button';
+import Badge from '../ui/Badge';
 
-function FoodCard({ food, onClick }) {
+function FoodCard({ food, onClick, onAddToToday }) {
   const getCategoryBadges = () => {
-    const badges = [];
-    if (food.category.includes('High Protein')) badges.push('High Protein');
-    if (food.dietType === 'Veg') badges.push('Veg');
-    if (food.category.includes('Weight Loss')) badges.push('Weight Loss');
-    if (food.category.includes('Muscle Gain')) badges.push('Muscle Gain');
-    return badges.slice(0, 2); // Limit to 2 badges
+    // Use the new tags system, limit to 2 badges for display
+    return food.tags?.slice(0, 2) || [];
   };
 
   return (
     <div className="food-card" onClick={onClick}>
       <div className="food-image">
-        <img src={food.image} alt={food.name} />
+        <img src={food.imageUrl || '/images/foods/placeholder-food.png'} alt={food.name} onError={(e) => e.target.src = '/images/foods/placeholder-food.png'} />
       </div>
       <div className="food-info">
         <h3 className="food-name">{food.name}</h3>
@@ -29,9 +27,16 @@ function FoodCard({ food, onClick }) {
         </div>
         <div className="food-badges">
           {getCategoryBadges().map(badge => (
-            <span key={badge} className="badge">{badge}</span>
+            <Badge key={badge} variant="secondary" size="small">
+              {badge}
+            </Badge>
           ))}
         </div>
+        {onAddToToday && (
+          <div className="food-actions">
+            <Button size="small" onClick={(e) => { e.stopPropagation(); onAddToToday(food); }}>Add to Today</Button>
+          </div>
+        )}
       </div>
     </div>
   );

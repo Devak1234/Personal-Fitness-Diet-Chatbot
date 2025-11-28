@@ -1,114 +1,424 @@
 .daily-checklist {
-  background-color: #ffffff;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   width: 100%;
-}
-
-.daily-checklist h3 {
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-  color: #212529;
-  font-size: 1.5rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.completion {
-  font-weight: 600;
-  margin-bottom: 2rem;
-  color: #28a745;
-  font-size: 1.1rem;
-  text-align: center;
-  padding: 0.75rem;
-  background-color: #d4edda;
-  border-radius: 8px;
-  border: 1px solid #c3e6cb;
-}
-
-.items {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 24px;
 }
 
-.items label {
+.checklist-header {
+  text-align: center;
+}
+
+.checklist-header h2 {
+  margin: 0 0 8px 0;
+  color: var(--text);
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+}
+
+.checklist-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+}
+
+/* Progress Overview */
+.progress-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.progress-card {
+  padding: 0;
+}
+
+.progress-content {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 24px;
+  padding: 24px;
+}
+
+.progress-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.ring-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(var(--muted) 0deg, var(--muted) 360deg);
+}
+
+.ring-progress {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--progress) * 3.6deg), var(--muted) 0deg);
+  transition: background 0.3s ease;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.progress-percentage {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.progress-label {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.progress-stats {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress-stats .stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-actions-card {
+  padding: 0;
+}
+
+.quick-actions {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.mark-all-btn {
+  width: 100%;
+  max-width: 200px;
+}
+
+.celebration-message {
+  text-align: center;
+  color: var(--success);
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  animation: celebrate 0.5s ease;
+}
+
+@keyframes celebrate {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Tasks Grid */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 16px;
+}
+
+.task-card {
+  padding: 0;
+  transition: all 0.3s ease;
   cursor: pointer;
-  padding: 1rem;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  border: 1px solid #e9ecef;
-  transition: background-color 0.2s, border-color 0.2s;
-  font-size: 0.95rem;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.task-card.completed {
+  border-color: var(--success);
+  background: linear-gradient(135deg, rgba(34, 197, 153, 0.1) 0%, rgba(34, 197, 153, 0.05) 100%);
+}
+
+.task-card.optional {
+  opacity: 0.9;
+  border-style: dashed;
+}
+
+.task-card.optional.completed {
+  opacity: 1;
+  border-style: solid;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.task-icon {
+  font-size: 32px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--glass);
+  border-radius: var(--card-radius);
+  flex-shrink: 0;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  margin: 0 0 4px 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.task-description {
+  margin: 0 0 8px 0;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Water Controls */
+.water-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.water-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.water-count {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.water-unit {
+  font-size: var(--font-size-md);
+  color: var(--muted);
   font-weight: 500;
 }
 
-.items label:hover {
-  background-color: #e9ecef;
-  border-color: #adb5bd;
-}
-
-.items input[type="checkbox"] {
-  width: 1.2rem;
-  height: 1.2rem;
-  accent-color: #007bff;
-  cursor: pointer;
-}
-
-.water-item {
-  padding: 1rem;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  border: 1px solid #e9ecef;
-}
-
-.water-item label {
-  display: block;
-  margin-bottom: 0.75rem;
-  font-weight: 500;
-  color: #495057;
-  font-size: 0.95rem;
-}
-
-.water-item input[type="range"] {
+.water-slider {
   width: 100%;
   height: 6px;
   border-radius: 3px;
-  background: #ddd;
+  background: var(--muted);
   outline: none;
   -webkit-appearance: none;
   appearance: none;
+  cursor: pointer;
 }
 
-.water-item input[type="range"]::-webkit-slider-thumb {
+.water-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #007bff;
+  background: var(--accent);
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 6px rgba(96, 165, 250, 0.3);
+  transition: all 0.2s ease;
 }
 
-.water-item input[type="range"]::-moz-range-thumb {
+.water-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.water-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #007bff;
+  background: var(--accent);
   cursor: pointer;
   border: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 6px rgba(96, 165, 250, 0.3);
 }
 
-.water-item span {
-  display: block;
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  color: #6c757d;
+.water-goal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Steps Controls */
+.steps-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.steps-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.steps-input {
+  width: 100px;
+  padding: 8px 12px;
+  border: 2px solid var(--muted);
+  border-radius: var(--card-radius);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
   text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+.steps-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.steps-label {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.steps-goal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Motivation Card */
+.motivation-card {
+  border-left: 4px solid var(--warning);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.05) 100%);
+}
+
+.motivation-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.motivation-icon {
+  font-size: 32px;
+  animation: motivate 2s ease-in-out infinite;
+}
+
+@keyframes motivate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.motivation-text h3 {
+  margin: 0 0 4px 0;
+  color: var(--text);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.motivation-text p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+/* Dark theme support */
+.theme-dark .task-card.completed {
+  background: linear-gradient(135deg, rgba(34, 197, 153, 0.15) 0%, rgba(34, 197, 153, 0.08) 100%);
+}
+
+.theme-dark .motivation-card {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(251, 191, 36, 0.08) 100%);
+}
+
+.theme-dark .water-slider {
+  background: var(--muted);
+}
+
+.theme-dark .steps-input {
+  background-color: var(--bg);
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .progress-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .progress-ring {
+    width: 100px;
+    height: 100px;
+  }
+
+  .progress-percentage {
+    font-size: var(--font-size-xl);
+  }
+
+  .tasks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-content {
+    padding: 16px;
+  }
+
+  .task-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .motivation-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .water-controls {
+    align-items: center;
+  }
+
+  .steps-input-group {
+    justify-content: center;
+  }
 }

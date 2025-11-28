@@ -1,0 +1,243 @@
+/* Dark Theme CSS Variables */
+:root {
+  /* Light theme variables (default) */
+  --bg: #ffffff;
+  --panel: #f8f9fa;
+  --muted: #6c757d;
+  --text: #213547;
+  --accent: #007bff;
+  --accent-2: #7c3aed;
+  --success: #28a745;
+  --danger: #dc3545;
+  --warning: #ffc107;
+  --glass: rgba(0,0,0,0.03);
+  --card-radius: 12px;
+  --container-max: 1200px;
+}
+
+/* Dark theme overrides */
+.theme-dark {
+  --bg: #0f1724;
+  --panel: #111827;
+  --muted: #94a3b8;
+  --text: #e6eef8;
+  --accent: #60a5fa;
+  --accent-2: #7c3aed;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dark theme specific styles */
+.theme-dark {
+  color-scheme: dark;
+}
+
+.theme-dark body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.theme-dark .app {
+  background-color: var(--bg);
+}
+
+.theme-dark .app-header {
+  background-color: var(--panel);
+  border-bottom-color: var(--muted);
+}
+
+.theme-dark .tab-nav {
+  background-color: var(--panel);
+  border-bottom-color: var(--muted);
+}
+
+.theme-dark .tab-button {
+  color: var(--muted);
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.theme-dark .tab-button:hover {
+  color: var(--accent);
+}
+
+.theme-dark .tab-button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.theme-dark .app-footer {
+  background-color: var(--panel);
+  border-top-color: var(--muted);
+}
+
+.theme-dark .disclaimer-content p {
+  color: var(--text);
+}
+
+/* Card styles for dark theme */
+.theme-dark .card {
+  background-color: var(--panel);
+  border: 1px solid var(--muted);
+  color: var(--text);
+}
+
+.theme-dark .card h3,
+.theme-dark .card h4 {
+  color: var(--text);
+}
+
+/* Button styles for dark theme */
+.theme-dark button {
+  background-color: var(--panel);
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.theme-dark button:hover {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: white;
+}
+
+.theme-dark .btn-primary {
+  background-color: var(--accent);
+  color: white;
+}
+
+.theme-dark .btn-secondary {
+  background-color: var(--panel);
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* Input styles for dark theme */
+.theme-dark input,
+.theme-dark textarea,
+.theme-dark select {
+  background-color: var(--panel);
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.theme-dark input:focus,
+.theme-dark textarea:focus,
+.theme-dark select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* Chat specific dark theme styles */
+.theme-dark .chat-message.user {
+  background-color: var(--accent);
+  color: white;
+}
+
+.theme-dark .chat-message.bot {
+  background-color: var(--panel);
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* Sidebar styles for dark theme */
+.theme-dark .chat-side-panel {
+  background-color: var(--panel);
+  border-left-color: var(--muted);
+}
+
+.theme-dark .side-panel-header {
+  border-bottom-color: var(--muted);
+}
+
+.theme-dark .side-panel-content {
+  color: var(--text);
+}
+
+/* Progress chart colors for dark theme */
+.theme-dark .progress-chart {
+  background-color: var(--panel);
+}
+
+.theme-dark .chart-container {
+  background-color: var(--panel);
+}
+
+/* Modal styles for dark theme */
+.theme-dark .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.theme-dark .modal-content {
+  background-color: var(--panel);
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.theme-dark .modal-header {
+  border-bottom-color: var(--muted);
+}
+
+.theme-dark .modal-footer {
+  border-top-color: var(--muted);
+}
+
+/* Table styles for dark theme */
+.theme-dark table {
+  background-color: var(--panel);
+  color: var(--text);
+}
+
+.theme-dark th,
+.theme-dark td {
+  border-color: var(--muted);
+}
+
+.theme-dark th {
+  background-color: var(--muted);
+  color: var(--text);
+}
+
+/* Badge styles for dark theme */
+.theme-dark .badge {
+  background-color: var(--accent);
+  color: white;
+}
+
+.theme-dark .badge-secondary {
+  background-color: var(--muted);
+  color: var(--text);
+}
+
+/* Link styles for dark theme */
+.theme-dark a {
+  color: var(--accent);
+}
+
+.theme-dark a:hover {
+  color: var(--accent-2);
+}
+
+/* Scrollbar styles for dark theme */
+.theme-dark ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.theme-dark ::-webkit-scrollbar-track {
+  background: var(--panel);
+}
+
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
