@@ -6,7 +6,6 @@ const STORAGE_KEYS = {
   SAVED_PLANS: 'savedPlans',
   ACTIVE_WEEKLY_PLAN: 'activeWeeklyPlan',
   FAVORITES: 'favorites',
-  THEME: 'theme',
   NOTIFICATION_SETTINGS: 'notificationSettings',
   CHECKLIST_PREFIX: 'checklist_',
 };
@@ -103,10 +102,6 @@ export const removeFavoriteExercise = (exerciseId) => {
   setFavorites(favs);
 };
 
-// Theme functions
-export const getTheme = () => getFromStorage(STORAGE_KEYS.THEME, 'light');
-export const setTheme = (theme) => setToStorage(STORAGE_KEYS.THEME, theme);
-
 // Notification settings functions
 export const getNotificationSettings = () => getFromStorage(STORAGE_KEYS.NOTIFICATION_SETTINGS, {
   workoutReminders: false,
@@ -144,7 +139,6 @@ export const exportData = () => {
       savedPlans: getSavedPlans(),
       activeWeeklyPlan: getActiveWeeklyPlan(),
       favorites: getFavorites(),
-      theme: getTheme(),
       notificationSettings: getNotificationSettings(),
       exportedAt: new Date().toISOString()
     };
@@ -162,7 +156,6 @@ export const importData = (data) => {
     if (data.savedPlans) setSavedPlans(data.savedPlans);
     if (data.activeWeeklyPlan) setActiveWeeklyPlan(data.activeWeeklyPlan);
     if (data.favorites) setFavorites(data.favorites);
-    if (data.theme) setTheme(data.theme);
     if (data.notificationSettings) setNotificationSettings(data.notificationSettings);
     return true;
   } catch (error) {

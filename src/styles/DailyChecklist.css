@@ -359,19 +359,15 @@
 }
 
 /* Dark theme support */
-.theme-dark .task-card.completed {
   background: linear-gradient(135deg, rgba(34, 197, 153, 0.15) 0%, rgba(34, 197, 153, 0.08) 100%);
 }
 
-.theme-dark .motivation-card {
   background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(251, 191, 36, 0.08) 100%);
 }
 
-.theme-dark .water-slider {
   background: var(--muted);
 }
 
-.theme-dark .steps-input {
   background-color: var(--bg);
   border-color: var(--muted);
   color: var(--text);

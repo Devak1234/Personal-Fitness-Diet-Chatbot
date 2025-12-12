@@ -140,47 +140,37 @@
 }
 
 /* Dark theme support */
-.theme-dark .current-exercise-card {
   border-color: var(--accent);
   background-color: var(--panel);
 }
 
-.theme-dark .exercise-swap-info h4 {
   color: var(--text);
 }
 
-.theme-dark .exercise-swap-muscle {
   color: var(--muted);
 }
 
-.theme-dark .alternatives-search {
   background-color: var(--bg);
   border-color: var(--muted);
   color: var(--text);
 }
 
-.theme-dark .alternatives-search:focus {
   border-color: var(--accent);
 }
 
-.theme-dark .alternative-card {
   border-color: transparent;
 }
 
-.theme-dark .alternative-card:hover {
   border-color: var(--accent);
 }
 
-.theme-dark .alternative-card.selected {
   border-color: var(--accent);
   background-color: var(--glass);
 }
 
-.theme-dark .no-alternatives h4 {
   color: var(--text);
 }
 
-.theme-dark .no-alternatives p {
   color: var(--muted);
 }
 

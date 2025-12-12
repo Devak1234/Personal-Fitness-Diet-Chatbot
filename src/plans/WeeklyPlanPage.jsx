@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { exercises } from '../data/comprehensiveWorkoutsData';
 import { foods } from '../data/nutritionData';
+import { exerciseImages, foodImages, fallbackImages } from '../data/sampleImages';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
+import DayCard from '../components/ui/DayCard';
 import ExerciseSwapModal from '../components/workout/ExerciseSwapModal';
 import { getFitnessResponse } from '../utils/aiClient';
-import '../styles/WeeklyPlanPage.css';
+import '../styles/weekly-plan.css';
 
 function WeeklyPlanPage({ profile, onSetActivePlan }) {
   const [planSettings, setPlanSettings] = useState({
@@ -29,7 +31,7 @@ function WeeklyPlanPage({ profile, onSetActivePlan }) {
   };
 
   const generateWeeklyWorkoutPlan = () => {
-    const { goal, experienceLevel, daysPerWeek } = planSettings;
+    const { experienceLevel, daysPerWeek } = planSettings;
     const days = parseInt(daysPerWeek.split(' ')[0]);
 
     // Define workout splits based on days per week
@@ -81,17 +83,8 @@ function WeeklyPlanPage({ profile, onSetActivePlan }) {
   };
 
   const generateWeeklyDietPlan = () => {
-    const { goal, dietType } = planSettings;
+    const { dietType } = planSettings;
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
-    // Define calorie targets based on goal
-    const calorieTargets = {
-      'Weight Gain': { min: 2500, max: 3000 },
-      'Weight Loss': { min: 1800, max: 2200 },
-      'Strength / Muscle Gain': { min: 2200, max: 2600 }
-    };
-
-    const target = calorieTargets[goal] || calorieTargets['Weight Loss'];
 
     const dietPlan = days.map(day => {
       // Filter foods based on diet type
@@ -149,6 +142,16 @@ function WeeklyPlanPage({ profile, onSetActivePlan }) {
   const getRecommendedSetsReps = (exercise, goal) => {
     return exercise.recommendedSetsReps[goal.toLowerCase().replace(' / muscle gain', '').replace(' ', '')] ||
            exercise.recommendedSetsReps.weightLoss;
+  };
+
+  const getExerciseImage = (exerciseName) => {
+    const key = exerciseName.toLowerCase().replace(/\s+/g, '_');
+    return exerciseImages[key] || fallbackImages.exercise;
+  };
+
+  const getFoodImage = (foodName) => {
+    const key = foodName.toLowerCase().replace(/\s+/g, '_');
+    return foodImages[key] || fallbackImages.food;
   };
 
   const regenerateWorkoutDay = (dayIndex) => {
@@ -242,7 +245,7 @@ Provide suggestions for improvements, balance, and any concerns.`;
       }], profile, {}, {});
 
       setReviewResponse(response);
-    } catch (error) {
+    } catch {
       setReviewResponse('Sorry, unable to get review at this time.');
     } finally {
       setIsReviewLoading(false);
@@ -336,48 +339,42 @@ Provide suggestions for improvements, balance, and any concerns.`;
       {/* Weekly Workout Plan */}
       {weeklyWorkoutPlan && (
         <Card title="🏋️ Weekly Workout Plan" subtitle={`${planSettings.daysPerWeek} workout days • ${planSettings.experienceLevel} level`}>
-          <div className="workout-days-grid">
+          <div className="weekly-grid container">
             {weeklyWorkoutPlan.map((dayPlan, index) => (
-              <Card
+              <DayCard
                 key={index}
-                title={`${dayPlan.day}`}
-                subtitle={dayPlan.focus}
-                compact={selectedWorkoutDay !== index}
-                actions={
-                  <div className="day-actions">
-                    <Button
-                      size="small"
-                      variant="outline"
-                      onClick={() => setSelectedWorkoutDay(selectedWorkoutDay === index ? null : index)}
-                    >
-                      {selectedWorkoutDay === index ? 'Hide' : 'View'} Exercises
-                    </Button>
-                    <Button size="small" variant="outline" onClick={() => regenerateWorkoutDay(index)}>
-                      🔄 Regenerate
-                    </Button>
-                    <Button size="small" variant="outline" onClick={() => openSwapModal(index, 0)}>
-                      ✏️ Edit/Swap
-                    </Button>
-                  </div>
-                }
+                dayName={dayPlan.day}
+                metaText={dayPlan.focus}
+                isExpanded={selectedWorkoutDay === index}
+                onView={() => setSelectedWorkoutDay(selectedWorkoutDay === index ? null : index)}
+                onRegenerate={() => regenerateWorkoutDay(index)}
+                onEdit={() => openSwapModal(index, 0)}
               >
                 {selectedWorkoutDay === index && (
                   <div className="exercise-list">
                     {dayPlan.exercises.map((exercise, idx) => (
                       <div key={idx} className="exercise-item">
-                        <div className="exercise-header">
-                          <h4>{exercise.name}</h4>
-                          <span className="exercise-muscle">{exercise.primaryMuscle}</span>
-                        </div>
-                        <div className="exercise-details">
-                          <span className="exercise-sets">🎯 {getRecommendedSetsReps(exercise, planSettings.goal)}</span>
-                          <span className="exercise-equipment">🏋️ {exercise.equipment}</span>
+                        <img
+                          src={getExerciseImage(exercise.name)}
+                          alt={exercise.name}
+                          className="exercise-image"
+                          onError={(e) => { e.target.src = fallbackImages.exercise; }}
+                        />
+                        <div className="exercise-content">
+                          <div className="exercise-header">
+                            <h4>{exercise.name}</h4>
+                            <span className="exercise-muscle">{exercise.primaryMuscle}</span>
+                          </div>
+                          <div className="exercise-details">
+                            <span className="exercise-sets">🎯 {getRecommendedSetsReps(exercise, planSettings.goal)}</span>
+                            <span className="exercise-equipment">🏋️ {exercise.equipment}</span>
+                          </div>
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
-              </Card>
+              </DayCard>
             ))}
           </div>
         </Card>
@@ -409,12 +406,23 @@ Provide suggestions for improvements, balance, and any concerns.`;
 
               <div className="meals-grid">
                 <div className="meal-card">
-                  <h4>🌅 Breakfast</h4>
+                  <div className="meal-header">
+                    <span className="meal-icon">🌅</span>
+                    <h4>Breakfast</h4>
+                  </div>
                   <ul>
                     {weeklyDietPlan[selectedDietDay].meals.breakfast.map((food, idx) => (
                       <li key={idx}>
-                        <span className="food-name">{food.name}</span>
-                        <span className="food-nutrition">~{food.calories} cal, {food.protein}g protein</span>
+                        <img
+                          src={getFoodImage(food.name)}
+                          alt={food.name}
+                          className="food-image"
+                          onError={(e) => { e.target.src = fallbackImages.food; }}
+                        />
+                        <div className="food-info">
+                          <div className="food-name">{food.name}</div>
+                          <div className="food-nutrition">~{food.calories} cal, {food.protein}g protein</div>
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -422,12 +430,23 @@ Provide suggestions for improvements, balance, and any concerns.`;
 
                 {weeklyDietPlan[selectedDietDay].meals.midSnack.length > 0 && (
                   <div className="meal-card">
-                    <h4>☕ Mid-morning Snack</h4>
+                    <div className="meal-header">
+                      <span className="meal-icon">☕</span>
+                      <h4>Mid-morning Snack</h4>
+                    </div>
                     <ul>
                       {weeklyDietPlan[selectedDietDay].meals.midSnack.map((food, idx) => (
                         <li key={idx}>
-                          <span className="food-name">{food.name}</span>
-                          <span className="food-nutrition">~{food.calories} cal</span>
+                          <img
+                            src={getFoodImage(food.name)}
+                            alt={food.name}
+                            className="food-image"
+                            onError={(e) => { e.target.src = fallbackImages.food; }}
+                          />
+                          <div className="food-info">
+                            <div className="food-name">{food.name}</div>
+                            <div className="food-nutrition">~{food.calories} cal</div>
+                          </div>
                         </li>
                       ))}
                     </ul>
@@ -435,12 +454,23 @@ Provide suggestions for improvements, balance, and any concerns.`;
                 )}
 
                 <div className="meal-card">
-                  <h4>🌞 Lunch</h4>
+                  <div className="meal-header">
+                    <span className="meal-icon">🌞</span>
+                    <h4>Lunch</h4>
+                  </div>
                   <ul>
                     {weeklyDietPlan[selectedDietDay].meals.lunch.map((food, idx) => (
                       <li key={idx}>
-                        <span className="food-name">{food.name}</span>
-                        <span className="food-nutrition">~{food.calories} cal, {food.protein}g protein</span>
+                        <img
+                          src={getFoodImage(food.name)}
+                          alt={food.name}
+                          className="food-image"
+                          onError={(e) => { e.target.src = fallbackImages.food; }}
+                        />
+                        <div className="food-info">
+                          <div className="food-name">{food.name}</div>
+                          <div className="food-nutrition">~{food.calories} cal, {food.protein}g protein</div>
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -448,12 +478,23 @@ Provide suggestions for improvements, balance, and any concerns.`;
 
                 {weeklyDietPlan[selectedDietDay].meals.eveningSnack.length > 0 && (
                   <div className="meal-card">
-                    <h4>🌆 Evening Snack</h4>
+                    <div className="meal-header">
+                      <span className="meal-icon">🌆</span>
+                      <h4>Evening Snack</h4>
+                    </div>
                     <ul>
                       {weeklyDietPlan[selectedDietDay].meals.eveningSnack.map((food, idx) => (
                         <li key={idx}>
-                          <span className="food-name">{food.name}</span>
-                          <span className="food-nutrition">~{food.calories} cal</span>
+                          <img
+                            src={getFoodImage(food.name)}
+                            alt={food.name}
+                            className="food-image"
+                            onError={(e) => { e.target.src = fallbackImages.food; }}
+                          />
+                          <div className="food-info">
+                            <div className="food-name">{food.name}</div>
+                            <div className="food-nutrition">~{food.calories} cal</div>
+                          </div>
                         </li>
                       ))}
                     </ul>
@@ -461,12 +502,23 @@ Provide suggestions for improvements, balance, and any concerns.`;
                 )}
 
                 <div className="meal-card">
-                  <h4>🌙 Dinner</h4>
+                  <div className="meal-header">
+                    <span className="meal-icon">🌙</span>
+                    <h4>Dinner</h4>
+                  </div>
                   <ul>
                     {weeklyDietPlan[selectedDietDay].meals.dinner.map((food, idx) => (
                       <li key={idx}>
-                        <span className="food-name">{food.name}</span>
-                        <span className="food-nutrition">~{food.calories} cal, {food.protein}g protein</span>
+                        <img
+                          src={getFoodImage(food.name)}
+                          alt={food.name}
+                          className="food-image"
+                          onError={(e) => { e.target.src = fallbackImages.food; }}
+                        />
+                        <div className="food-info">
+                          <div className="food-name">{food.name}</div>
+                          <div className="food-nutrition">~{food.calories} cal, {food.protein}g protein</div>
+                        </div>
                       </li>
                     ))}
                   </ul>

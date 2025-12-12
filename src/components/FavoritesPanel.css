@@ -149,46 +149,36 @@
 }
 
 /* Dark theme support */
-.theme-dark .favorites-header h2 {
   color: var(--text);
 }
 
-.theme-dark .favorites-tab {
   color: var(--muted);
 }
 
-.theme-dark .favorites-tab:hover {
   color: var(--accent);
 }
 
-.theme-dark .favorites-tab.active {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
 
-.theme-dark .favorites-search-input {
   background-color: var(--bg);
   border-color: var(--muted);
   color: var(--text);
 }
 
-.theme-dark .favorites-search-input:focus {
   border-color: var(--accent);
 }
 
-.theme-dark .favorites-empty h3 {
   color: var(--text);
 }
 
-.theme-dark .favorites-empty p {
   color: var(--muted);
 }
 
-.theme-dark .favorite-item-info h4 {
   color: var(--text);
 }
 
-.theme-dark .favorite-item-muscle {
   color: var(--muted);
 }
 

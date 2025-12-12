@@ -1,11 +1,10 @@
 # 🚀 Personal Fitness & Diet Chatbot
 
-A production-quality React-based fitness and diet planning application with AI-powered chat assistance, dark theme support, and comprehensive fitness tracking.
+A production-quality React-based fitness and diet planning application with AI-powered chat assistance and comprehensive fitness tracking.
 
 ## ✨ Features
 
 ### 🎨 **Modern UI & Design**
-- **Dark/Light Theme Toggle**: Persistent theme switching with smooth transitions
 - **Responsive Design**: Mobile-first approach with centered max-width layout
 - **Component Library**: Reusable UI primitives (Card, Button, Modal, Badge, IconButton)
 - **Professional Styling**: CSS variables, gradients, and modern design patterns
@@ -37,21 +36,6 @@ A production-quality React-based fitness and diet planning application with AI-p
 1. **Install dependencies**: `npm install`
 2. **Start development server**: `npm run dev`
 3. **Open application**: http://localhost:5173
-
-## 🎨 Theme Toggle
-
-The application includes a comprehensive dark/light theme system:
-
-- **Theme Toggle**: Located in the header (moon/sun icon)
-- **Persistent**: Choice saved to localStorage
-- **Automatic**: Applies to all components instantly
-- **CSS Variables**: Comprehensive theming with `--bg`, `--panel`, `--text`, etc.
-
-```javascript
-// Theme automatically switches between:
-'light' // Default light theme
-'dark'  // Professional dark theme
-```
 
 ## 📸 Image Assets
 
@@ -96,7 +80,6 @@ src/
 - **CSS Variables**: Dynamic theming system
 
 ### **Key Files**
-- `src/styles/dark-theme.css`: Theme variables and overrides
 - `src/components/ui/`: Reusable component library
 - `PR_SUMMARY.md`: Comprehensive feature documentation
 - `MISSING_IMAGES.md`: Image asset requirements
@@ -110,7 +93,6 @@ src/
 ## 📊 localStorage Keys
 
 ```javascript
-'theme': 'dark' | 'light'
 'profile': { name, age, gender, height, weight, ... }
 'activeWeeklyPlan': { workout: [...], diet: [...], settings: {...} }
 'progressEntries': [{ date, weight, notes, id }, ...]
@@ -121,7 +103,6 @@ src/
 ## 🧪 Testing Checklist
 
 See `PR_SUMMARY.md` for comprehensive testing instructions covering:
-- Theme switching and persistence
 - Weekly plan generation and management
 - Nutrition and workout library functionality
 - Progress tracking and export
@@ -139,8 +120,7 @@ See `PR_SUMMARY.md` for comprehensive testing instructions covering:
 1. Follow the established component patterns
 2. Use CSS variables for theming
 3. Include proper TypeScript types (when added)
-4. Test across light/dark themes
-5. Update documentation as needed
+4. Update documentation as needed
 
 ## 📄 License
 

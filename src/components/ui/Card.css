@@ -1,25 +1,31 @@
 .card {
-  background: var(--panel);
-  border-radius: var(--card-radius);
-  box-shadow: 0 2px 8px var(--glass);
-  border: 1px solid var(--muted);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-medium);
 }
 
 .card-compact {
-  padding: 12px;
+  padding: var(--space-3);
 }
 
 .card:not(.card-compact) {
-  padding: 16px;
+  padding: var(--space-6);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 12px;
-  gap: 12px;
+  margin-bottom: var(--space-4);
+  gap: var(--space-3);
 }
 
 .card-title-section {
@@ -29,42 +35,65 @@
 
 .card-title {
   font-size: var(--font-size-lg);
-  font-weight: 600;
-  margin: 0 0 4px 0;
-  color: var(--text);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-1) 0;
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
 }
 
 .card-subtitle {
   font-size: var(--font-size-sm);
-  color: var(--muted);
+  color: var(--text-secondary);
   margin: 0;
-  line-height: 1.4;
+  line-height: var(--line-height-normal);
 }
 
 .card-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   flex-shrink: 0;
 }
 
 .card-content {
-  color: var(--text);
+  color: var(--text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Card variants */
+.card-elevated {
+  box-shadow: var(--shadow-md);
+}
+
+.card-elevated:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card-outlined {
+  background-color: transparent;
+  border: 2px solid var(--border-medium);
+}
+
+.card-filled {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-light);
 }
 
 /* Dark theme support */
-.theme-dark .card {
-  background: var(--panel);
-  border-color: var(--muted);
+  background-color: var(--bg-secondary);
+  border-color: var(--border-medium);
 }
 
-.theme-dark .card-title {
-  color: var(--text);
+  border-color: var(--border-dark);
 }
 
-.theme-dark .card-subtitle {
-  color: var(--muted);
+  color: var(--text-primary);
 }
 
-.theme-dark .card-content {
-  color: var(--text);
+  color: var(--text-secondary);
+}
+
+  color: var(--text-primary);
+}
+
+  border-color: var(--border-medium);
 }

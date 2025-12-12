@@ -1,10 +1,9 @@
 # Personal Fitness & Diet Chatbot - Production Refactor
 
 ## Overview
-Complete refactor of the React fitness chatbot into a production-quality application with dark theme, improved UI/UX, enhanced features, and professional architecture.
+Complete refactor of the React fitness chatbot into a production-quality application with improved UI/UX, enhanced features, and professional architecture.
 
 ## 🎯 Primary Goals Achieved
-- ✅ **Dark Theme**: Toggleable dark/light theme with CSS variables
 - ✅ **Standardized Layout**: Centered content (max-width 1200px), sticky right sidebar
 - ✅ **Reusable UI Components**: Card, Button, Modal, Badge, IconButton primitives
 - ✅ **Enhanced Features**: Chat improvements, weekly plans, nutrition/workout libraries, progress tracking, profile management, daily checklist
@@ -14,14 +13,9 @@ Complete refactor of the React fitness chatbot into a production-quality applica
 ## 📁 Modified/Added Files
 
 ### Core Application Files
-- `src/App.jsx` - Main app component with theme toggle and notification settings
+- `src/App.jsx` - Main app component with notification settings
 - `src/App.css` - Updated layout styles with responsive design
 - `src/index.css` - CSS variables and global styles
-
-### Theme System
-- `src/styles/dark-theme.css` - Complete dark theme implementation
-- `src/components/ui/ThemeToggle.jsx` - Theme toggle component
-- `src/components/ui/ThemeToggle.css` - Theme toggle styles
 
 ### UI Components (New)
 - `src/components/ui/Card.jsx` & `Card.css` - Enhanced card with title/subtitle/actions
@@ -84,13 +78,11 @@ Complete refactor of the React fitness chatbot into a production-quality applica
 
 ### Data Persistence
 - Complete localStorage implementation with error handling
-- Theme preference persistence
 - Notification settings persistence
 - Favorites system with localStorage
 - Daily checklist persistence with date-based keys
 
 ### UI/UX Enhancements
-- Professional dark/light theme system
 - Responsive design for mobile and desktop
 - Smooth animations and transitions
 - Consistent component styling
@@ -101,12 +93,6 @@ Complete refactor of the React fitness chatbot into a production-quality applica
 - Reusable UI primitives
 - Centralized storage management
 - Error handling and fallbacks
-
-## 🎨 Theme System
-- CSS variables for consistent theming
-- Automatic theme persistence
-- Smooth theme transitions
-- Dark theme optimized for fitness app
 
 ## 📱 Responsive Design
 - Mobile-first approach
@@ -121,7 +107,6 @@ Complete refactor of the React fitness chatbot into a production-quality applica
   - `savedPlans` - Saved workout/diet plans
   - `activeWeeklyPlan` - Current active plan
   - `favorites` - Favorite foods and exercises
-  - `theme` - Theme preference
   - `notificationSettings` - Notification preferences
   - `checklist_YYYY-MM-DD` - Daily checklist data
 
@@ -134,7 +119,6 @@ Images should be placed in `/public/images/`:
 ## 🧪 Testing Status
 - ✅ App builds successfully
 - ✅ All major features implemented
-- ✅ Theme toggle works
 - ✅ Data persistence functional
 - ✅ Responsive design verified
 - ⚠️ Minor linting warnings (non-blocking)
@@ -158,7 +142,6 @@ Images should be placed in `/public/images/`:
 10. **Advanced Features**: Social sharing, workout timer, nutrition calculator
 
 ## 📊 Commit History
-- `feat(ui): add dark theme and global UI components`
 - `feat(plan): weekly plan generator + active plan persistence`
 - `feat(nutrition): normalize nutrition data + FoodDetail modal`
 - `feat(workouts): normalize workouts + Exercise modal + Swap modal`

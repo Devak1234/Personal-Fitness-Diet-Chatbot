@@ -14,7 +14,6 @@ import ExerciseDetail from './components/workout/ExerciseDetail';
 import ActivePlanBanner from './components/ActivePlanBanner';
 import NotificationSettings from './components/NotificationSettings';
 import FavoritesPanel from './components/FavoritesPanel';
-import ThemeToggle from './components/ui/ThemeToggle';
 import IconButton from './components/ui/IconButton';
 import { getFitnessResponse } from './utils/aiClient';
 import notificationService from './services/notifications';
@@ -30,7 +29,6 @@ import {
   getChecklistForDate,
 } from './services/storage';
 import './styles/App.css';
-import './styles/dark-theme.css';
 
 function App() {
   const [profile, setProfile] = useState({
@@ -395,7 +393,6 @@ function App() {
           >
             🔔
           </IconButton>
-          <ThemeToggle />
         </div>
       </header>
       <nav className="tab-nav">

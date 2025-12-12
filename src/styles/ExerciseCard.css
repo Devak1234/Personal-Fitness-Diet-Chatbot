@@ -65,24 +65,6 @@
   margin-top: 12px;
 }
 
-/* Dark theme support */
-.theme-dark .exercise-card {
-  background: var(--panel);
-  border-color: var(--muted);
-}
-
-.theme-dark .exercise-card:hover {
-  border-color: var(--accent);
-}
-
-.theme-dark .exercise-name {
-  color: var(--text);
-}
-
-.theme-dark .exercise-muscle {
-  color: var(--muted);
-}
-
 /* Mobile responsiveness */
 @media (max-width: 768px) {
   .exercise-image {

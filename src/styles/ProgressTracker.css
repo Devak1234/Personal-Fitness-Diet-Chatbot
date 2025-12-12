@@ -285,29 +285,23 @@
 }
 
 /* Dark theme support */
-.theme-dark .bmi-card {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
 }
 
-.theme-dark .trend-card {
   border-left-color: var(--success);
 }
 
-.theme-dark .warnings-card {
   border-left-color: var(--danger);
 }
 
-.theme-dark .add-entry-card {
   border-color: var(--muted);
 }
 
-.theme-dark .form-input {
   background-color: var(--bg);
   border-color: var(--muted);
   color: var(--text);
 }
 
-.theme-dark .entry-item {
   background-color: var(--glass);
   border-color: var(--muted);
 }

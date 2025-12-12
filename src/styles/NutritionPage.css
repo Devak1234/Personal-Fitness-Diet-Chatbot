@@ -126,50 +126,6 @@
   font-size: var(--font-size-sm);
 }
 
-/* Dark theme support */
-.theme-dark .header-content h1 {
-  color: var(--text);
-}
-
-.theme-dark .header-subtitle {
-  color: var(--muted);
-}
-
-.theme-dark .search-input {
-  background-color: var(--bg);
-  border-color: var(--muted);
-  color: var(--text);
-}
-
-.theme-dark .search-input:focus {
-  border-color: var(--accent);
-}
-
-.theme-dark .search-input::placeholder {
-  color: var(--muted);
-}
-
-.theme-dark .category-filters h4,
-.theme-dark .sort-section h4 {
-  color: var(--text);
-}
-
-.theme-dark .section-header h2 {
-  color: var(--text);
-}
-
-.theme-dark .results-count {
-  color: var(--muted);
-}
-
-.theme-dark .no-results h3 {
-  color: var(--text);
-}
-
-.theme-dark .no-results p {
-  color: var(--muted);
-}
-
 @media (max-width: 768px) {
   .nutrition-header {
     flex-direction: column;

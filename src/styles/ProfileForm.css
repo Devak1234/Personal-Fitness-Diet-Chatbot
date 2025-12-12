@@ -306,47 +306,6 @@
   min-width: 200px;
 }
 
-/* Dark theme support */
-.theme-dark .metric-card.bmi-card {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-}
-
-.theme-dark .metric-card.calories-card {
-  background: linear-gradient(135deg, var(--success) 0%, var(--warning) 100%);
-}
-
-.theme-dark .metric-card.bmr-card {
-  background: linear-gradient(135deg, var(--warning) 0%, var(--danger) 100%);
-}
-
-.theme-dark .info-item {
-  background-color: var(--glass);
-  border-color: var(--muted);
-}
-
-.theme-dark .equipment-checkbox {
-  background-color: var(--glass);
-  border-color: var(--muted);
-  color: var(--text);
-}
-
-.theme-dark .equipment-checkbox:hover {
-  background-color: var(--panel);
-  border-color: var(--accent);
-}
-
-.theme-dark .form-input,
-.theme-dark .form-select {
-  background-color: var(--bg);
-  border-color: var(--muted);
-  color: var(--text);
-}
-
-.theme-dark .form-input.error,
-.theme-dark .form-select.error {
-  background-color: rgba(248, 113, 113, 0.05);
-}
-
 /* Mobile responsiveness */
 @media (max-width: 768px) {
   .profile-header {

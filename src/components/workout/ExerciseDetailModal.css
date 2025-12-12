@@ -155,15 +155,12 @@
 }
 
 /* Dark theme support */
-.theme-dark .exercise-detail-image {
   border-color: var(--muted);
 }
 
-.theme-dark .video-container {
   background-color: var(--panel);
 }
 
-.theme-dark .rep-option {
   background-color: var(--panel);
   border-color: var(--muted);
 }

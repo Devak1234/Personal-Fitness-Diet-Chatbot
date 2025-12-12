@@ -218,30 +218,23 @@
 }
 
 /* Dark theme support */
-.theme-dark .permission-card {
   background: linear-gradient(135deg, var(--panel) 0%, rgba(96, 165, 250, 0.05) 100%);
 }
 
-.theme-dark .notification-type-card {
   border-color: var(--muted);
 }
 
-.theme-dark .type-icon {
   background-color: var(--glass);
 }
 
-.theme-dark .toggle-slider {
   background-color: var(--muted);
 }
 
-.theme-dark .time-input,
-.theme-dark .interval-select {
   background-color: var(--bg);
   border-color: var(--muted);
   color: var(--text);
 }
 
-.theme-dark .notification-info {
   background-color: var(--glass);
 }
 
